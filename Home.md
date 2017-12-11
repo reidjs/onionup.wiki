@@ -1,3 +1,14 @@
+# Sass notes
+
+To include variables in your sass file 
+
+`@import "variables";`
+```
+* { 
+  background: $grey;
+}
+```
+
 # Development Notes
 
 Issue with webpack fix
