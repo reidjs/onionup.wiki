@@ -17,7 +17,7 @@ RAILS_ENV=development bin/webpack
 
 In application.yml
 
-`TOR_IP=54.172.67.164`
+`TOR_IP:'54.172.67.164'`
 
 To reference the tor proxy IP, use the following syntax to retrieve the RAILS_ENV environment variable:
 `ENV[RAILS_ENV]`
