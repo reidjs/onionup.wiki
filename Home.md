@@ -36,7 +36,8 @@ this.$store.dispatch("getSite", 1)
 ```
 
 store:
- ``` getSite(context, id){
+``` 
+getSite(context, id){
       return axios.get(`api/sites/${id}`)
         .then(res => {
           console.log("gite got", res);
