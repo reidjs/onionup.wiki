@@ -60,7 +60,7 @@ store:    ```getSites(context) {
 
 
 works like getSites but this will also ping sites so it takes longer
-    ```pingSites(context){
+    ``` pingSites(context){
       return axios.get(`api/ping`)
           .then(res => {
             context.commit('ADD_SITES', res.data.sites)
@@ -70,4 +70,4 @@ works like getSites but this will also ping sites so it takes longer
             console.log('failed to get ping request');
 
           })      
-    }```
+    } ```
