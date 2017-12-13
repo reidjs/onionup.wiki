@@ -25,3 +25,49 @@ To reference the tor proxy IP, use the following syntax to retrieve the RAILS_EN
 Run vue webpacker in background: 
 
 `bin/webpack-dev-server`
+
+actions:
+get site:
+call: this.$store.dispatch("getSite", 1)
+
+storeL  getSite(context, id){
+      return axios.get(`api/sites/${id}`)
+        .then(res => {
+          console.log("gite got", res);
+          context.commit('ADD_SITES', res.data.sites)
+          context.commit('ADD_PINGS', res.data.pings)
+        })
+        .catch(e => {
+          console.log('failed to get ping request');
+
+        })
+    },
+
+call: this.$store.dispatch("getSites")
+
+store:    getSites(context) {
+      console.log("getsites")
+      return axios.get(`api/sites`)
+        .then(res => {
+          context.commit('ADD_SITES', res.data.sites)
+          context.commit('ADD_PINGS', res.data.pings)
+        })
+        .catch(e => {
+          console.log('failed to get ping request');
+
+        })
+    },
+
+
+works like getSites but this will also ping sites so it takes longer
+    pingSites(context){
+      return axios.get(`api/ping`)
+          .then(res => {
+            context.commit('ADD_SITES', res.data.sites)
+            context.commit('ADD_PINGS', res.data.pings) 
+          })
+          .catch(e => {
+            console.log('failed to get ping request');
+
+          })      
+    }
