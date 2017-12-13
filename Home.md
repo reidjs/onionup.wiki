@@ -27,10 +27,16 @@ Run vue webpacker in background:
 `bin/webpack-dev-server`
 
 actions:
-get site:
-call: ```this.$store.dispatch("getSite", 1)```
 
-storeL ``` getSite(context, id){
+get site:
+
+-call: 
+```
+this.$store.dispatch("getSite", 1)
+```
+
+store:
+ ``` getSite(context, id){
       return axios.get(`api/sites/${id}`)
         .then(res => {
           console.log("gite got", res);
@@ -41,8 +47,10 @@ storeL ``` getSite(context, id){
           console.log('failed to get ping request');
 
         })
-    },```
+    },
+```
 
+- get sites
 call: 
 ```
 this.$store.dispatch("getSites")
@@ -64,7 +72,7 @@ getSites(context) {
     },
 ```
 
-
+- ping sites
 works like getSites but this will also ping sites so it takes longer
     ```
  pingSites(context){
