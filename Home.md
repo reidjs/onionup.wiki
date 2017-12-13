@@ -43,9 +43,14 @@ storeL ``` getSite(context, id){
         })
     },```
 
-call: ```this.$store.dispatch("getSites")```
+call: 
+```
+this.$store.dispatch("getSites")
+```
 
-store:    ```getSites(context) {
+store:   
+```
+getSites(context) {
       console.log("getsites")
       return axios.get(`api/sites`)
         .then(res => {
@@ -56,11 +61,13 @@ store:    ```getSites(context) {
           console.log('failed to get ping request');
 
         })
-    },```
+    },
+```
 
 
 works like getSites but this will also ping sites so it takes longer
-    ``` pingSites(context){
+    ```
+ pingSites(context){
       return axios.get(`api/ping`)
           .then(res => {
             context.commit('ADD_SITES', res.data.sites)
@@ -70,4 +77,5 @@ works like getSites but this will also ping sites so it takes longer
             console.log('failed to get ping request');
 
           })      
-    } ```
+    } 
+```
