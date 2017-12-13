@@ -28,9 +28,9 @@ Run vue webpacker in background:
 
 actions:
 
-get site:
+-get site:
 
--call: 
+--call: 
 ```
 this.$store.dispatch("getSite", 1)
 ```
@@ -51,7 +51,8 @@ store:
 ```
 
 - get sites
-call: 
+
+--call: 
 ```
 this.$store.dispatch("getSites")
 ```
@@ -73,8 +74,8 @@ getSites(context) {
 ```
 
 - ping sites
-works like getSites but this will also ping sites so it takes longer
-    ```
+--works like getSites but this will also ping sites so it takes longer
+```
  pingSites(context){
       return axios.get(`api/ping`)
           .then(res => {
